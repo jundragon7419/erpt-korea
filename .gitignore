@@ -2,3 +2,8 @@
 CLAUDE.md
 .venv/
 .gemini/
+docs/refs/
+docs/*.docx
+.omc/
+.codex/
+__pycache__/
