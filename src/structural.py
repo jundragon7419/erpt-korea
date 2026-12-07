@@ -4,9 +4,9 @@
 - output/tables/table5_structural.csv    (표 5: 2016년 전후 전가율 변화와 결합 Wald)
 - output/tables/table5b_rolling.csv      (96개월 rolling window ERPT(11) 및 CI 수치)
 - output/tables/table_H_verdict.csv      (H3 단계별 판정 행 병합·갱신)
-- output/figures/fig5_rolling_cpi.png    (그림 5 본문용: CPI rolling ERPT(11))
-- output/figures/fig5_rolling_ipi.png    (그림 5 부록용: IPI rolling ERPT(11))
-- output/figures/fig5_rolling_ppi.png    (그림 5 부록용: PPI rolling ERPT(11))
+- output/figures/fig5_rolling_cpi.png    (CPI rolling ERPT(11))
+- output/figures/fig5_rolling_ipi.png    (IPI rolling ERPT(11))
+- output/figures/fig5_rolling_ppi.png    (PPI rolling ERPT(11))
 """
 from __future__ import annotations
 
@@ -95,8 +95,6 @@ def plot_rolling_stage(
     stage: str,
     ylim: tuple[float, float],
     out_path: Path,
-    *,
-    is_main_text: bool,
 ) -> None:
     """단일 물가 단계의 96개월 rolling ERPT(11) 경로와 95% CI를 공통 y축으로 도시한다."""
     configure_matplotlib()
@@ -113,7 +111,7 @@ def plot_rolling_stage(
     ax.axvline(break_ts, color="#444444", lw=1.0, ls="--", zorder=2)
     y_annot = ylim[1] - 0.06 * (ylim[1] - ylim[0])
     ax.annotate(
-        "물가안정목표 2% 단일화 (2016-01)",
+        "2016-01 자료가 처음 들어오는 창",
         xy=(break_ts, y_annot),
         xytext=(6, 0),
         textcoords="offset points",
@@ -142,7 +140,6 @@ def plot_rolling_stage(
         annotation_clip=False,
     )
 
-    role_tag = "본문 그림 5" if is_main_text else "부록"
     ax.set_ylim(*ylim)
     ax.set_xlim(x_dates[0], x_dates[-1] + pd.DateOffset(months=22))
     ax.xaxis.set_major_locator(mdates.YearLocator(2))
@@ -150,7 +147,7 @@ def plot_rolling_stage(
     ax.set_xlabel("96개월 창의 종료 시점 (2008-12 ~ 2025-12)", fontsize=10)
     ax.set_ylabel("12개월 누적 전가율 ERPT(11)", fontsize=10)
     ax.set_title(
-        f"{STAGE_LABELS[stage]} 96개월 Rolling ERPT(11) 경로 ({role_tag}, 95% CI)",
+        f"{STAGE_LABELS[stage]} 96개월 Rolling ERPT(11) 경로 (95% CI)",
         loc="left",
         fontsize=11,
         pad=8,
@@ -275,12 +272,12 @@ def main() -> None:
     common_roll_ylim = _compute_common_ylim(all_roll_vals, pad_frac=0.06)
 
     fig_paths = {
-        "CPI": (FIG_DIR / "fig5_rolling_cpi.png", True),
-        "IPI": (FIG_DIR / "fig5_rolling_ipi.png", False),
-        "PPI": (FIG_DIR / "fig5_rolling_ppi.png", False),
+        "CPI": FIG_DIR / "fig5_rolling_cpi.png",
+        "IPI": FIG_DIR / "fig5_rolling_ipi.png",
+        "PPI": FIG_DIR / "fig5_rolling_ppi.png",
     }
-    for stage, (fpath, is_main) in fig_paths.items():
-        plot_rolling_stage(roll_df, stage, common_roll_ylim, fpath, is_main_text=is_main)
+    for stage, fpath in fig_paths.items():
+        plot_rolling_stage(roll_df, stage, common_roll_ylim, fpath)
 
     print("=" * 76)
     print(f"구조변화(H3, 기점 {BREAK_DATE}) 및 {ROLLING_WINDOW}개월 Rolling 추정 완료 (창 {len(roll_df)}개)")
@@ -297,7 +294,7 @@ def main() -> None:
     print(f"\n[그림 5 공통 y축 범위] [{common_roll_ylim[0]:.4f}, {common_roll_ylim[1]:.4f}]")
     print(
         f"저장 완료: {out_t5.name}, {out_t5b.name}, {out_verdict.name}, "
-        + ", ".join(p.name for p, _ in fig_paths.values())
+        + ", ".join(p.name for p in fig_paths.values())
     )
 
 

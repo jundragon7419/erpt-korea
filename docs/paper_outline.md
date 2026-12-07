@@ -25,12 +25,12 @@
 | 첫 페이지 | 제목, AI 종류와 버전 | — | 사용자 기입 |
 | 1. 서론 | 질문, 방법 한 줄, 결과 세 줄 | — | `table_H_verdict.csv` |
 | 2. 이론과 가설 | ERPT 정의, LCP와 PCP, H1 비교역재, H2 가격경직성, H3 물가목표 | — | C&G w8934 p5, p10, p15 / Pigou p467 / G&K w5862 p3 |
-| 3. 선행연구 | 김기호(2012), C&G(2002), G&K(1997)와 본 연구 비교 | 표 7 | `table7_comparison.csv` |
-| 4. 데이터와 모형 | 변수, 기술통계, 단위근, 공적분 없음, 추정식, ERPT와 분산 | 표 1, 표 2 | `table1_descriptive.csv`, `table2_unit_root.csv`, `table2b_cointegration.csv` |
-| 5. 결과 | 단계별 ERPT, H1, H2, H3, 강건성 요약, 판정표 | 표 3 발췌, 표 4, 표 4b, 표 5, 그림 3, 그림 5 | `table3_baseline.csv`, `table4_erpt.csv`, `table4b_diff.csv`, `table5_structural.csv`, `table5b_rolling.csv`, `tableA2_robustness.csv` |
-| 6. 이론과 현실의 차이 | (1) IPI 즉시 전가와 되돌림 (2) PPI와 CPI 미구분 (3) H3 시점 불일치와 2022년 (4) 선행연구와의 크기 차이 | — | 위 CSV, C&G p3, p4 |
-| 7. 결론과 한계 | 요약, 한계 4개, 향후 과제 | — | — |
-| 부록 | 표 3 전체, 표 A2, 코드 위치, AI 질의 내역 | 표 A2 | `tableA2_robustness.csv` |
+| 3. 선행연구 | 김기호(2012), C&G(2002), G&K(1997)와 본 연구 비교 | 표 1 | `table7_comparison.csv` |
+| 4. 데이터와 모형 | 변수, 기술통계, 단위근, 공적분 없음, 추정식, ERPT와 분산 | 표 2, 표 3, 표 4 | `table1_descriptive.csv`, `table2_unit_root.csv`, `table2b_cointegration.csv` |
+| 5. 결과 | 단계별 ERPT, H1, H2, H3, 강건성 요약, 판정표 | 표 5 발췌, 표 6, 표 7, 표 8, 표 9, 표 10, 그림 1, 그림 2 | `table3_baseline.csv`, `table4_erpt.csv`, `table4b_diff.csv`, `table5_structural.csv`, `table5b_rolling.csv`, `tableA2_robustness.csv` |
+| 6. 이론과 현실의 차이 | (1) IPI 즉시 전가와 되돌림, 계약통화기준 사후 분석 (2) PPI와 CPI 미구분 (3) H3 시점 불일치, 금융위기 구간, 2022년 (4) 선행연구와의 크기 차이 | 표 11 | 위 CSV, `tableP1_contract_currency.csv`, C&G p3, p4, Gopinath et al. 초록과 p60 |
+| 7. 결론과 한계 | 요약, 한계 4개, 향후 과제 | — | Forbes et al. 초록 |
+| 부록 | 전체 계수, 강건성, 2010년 이후 H3, 표와 그림의 출처 파일, AI 질의 내역 | 표 A1, B1, B2, C1 | `table3_baseline.csv`, `tableA2_robustness.csv`, `tableP2_h3_post2010.csv` |
 
 ## 제출 전 확인 목록
 
@@ -43,12 +43,16 @@
 
 **원문 대조 완료 (2026-12-06, pymupdf)**: 김기호(2012) p3 각주 1, p10과 p15(시차 최대 3), p15(55%), p16(23%), p17(10%, 16%, "가능성을 시사"), p19 각주 12(공적분 등 장기 정보 고려 필요), p21(대부분 1분기 이내). G&K w5862 p2(셀리카, 트리니트론), p3(1년 미만, 중앙값 약 0.5, 대상국별 마크업 조정). C&G w8934 p3, p4, p5, p9, p10, p15.
 
+**추가 문헌 원문 확인 (2026-12-07, NBER PDF를 pymupdf로 추출)**: Gopinath et al. w22943(2016년 12월, 2019년 3월 개정판) 초록 (2)항, 부록 표 10(p60)의 South Korea InvS$ 0.81(1999–2014 평균, Gopinath 2015 자료). AER 110(3) 677–719는 AEA 논문 페이지에서 확인. Forbes, Hjortsoe and Nenova w24773(2018년 6월) 초록. JIE 게재 사실과 DOI는 NBER 페이지에서 확인했고, 권호와 쪽수는 확인하지 못해 적지 않았다.
+
+**사후 분석 (2026-12-07, 외부 검토 의견 반영)**: `src/posthoc.py`. 사전 등록 밖이며 판정은 바꾸지 않는다. (1) 계약통화기준 수입물가(ECOS 401Y015 총지수 C, 2026-12-07 인출, `data/raw/수입물가지수_계약통화기준(IPI_C).csv`)로 기본 모형 재추정 → 환산 부분 ERPT(11) 0.961, 계약통화기준 −0.334. (2) 2010-01 이후 표본으로 H3 교차항 재추정 → 수입물가 변화분 −0.340, 단측 p 0.071. 검토 의견 중 물가 국면 더미, C&G 2005 교체, 국내 최근 연구 추가는 범위 밖으로 두었다.
+
 **한국은행 자료 확인 (2026-12-06, bok.or.kr 원문)**: 금요강좌 자료(2016.1.29, 금요강좌 게시물 nttId=215986 첨부 PDF) 슬라이드 23~24에서 2013~15년 2.5~3.5% 목표범위, 2016년 이후 2% 단일목표치. 「2026년 10월 수출입물가지수 및 무역지수(잠정)」 보도자료(2026.11.12) 부록 1에서 계약시점 가격 조사, 원화기준지수가 주지수, 계약통화기준지수가 보조지수, 계약통화기준지수가 그대로여도 환율이 변하면 원화기준지수가 변동한다는 설명.
 
 ## 제출 준비
 
-- 커밋되지 않은 `src/descriptive.py`, `src/unit_root.py`, 표 1과 표 2의 CSV, 그림 1과 그림 2를 커밋한다
 - 완료(2026-12-06): `src/preprocess.py` → `descriptive.py` → `unit_root.py` → `baseline.py` → `structural.py`를 처음부터 다시 돌렸다. `output/tables/*.csv` 12개가 바이트 단위로 같다. `data/processed`는 CALL 열만 1e-15 크기로 달라(월평균 합산 순서) 커밋본으로 되돌렸다. `tests/` 6개 통과
 - 완료(2026-12-06): 본문의 소수 숫자 306개를 CSV와 대조했다. 모두 해당 표의 값과 일치한다
 - 완료(2026-12-06): 데이터 인출일. BIS 파일 머리의 "Downloaded at 2026-09-08"과 원자료 커밋(ca59c4e, 2026-09-08)을 근거로 4.1에 적었다
+- 완료(2026-12-07): 사후 분석과 번호 재정렬 뒤 본문의 소수 숫자 360개를 CSV와 대조했다. 불일치로 나온 35개는 문자열 셀(신뢰구간, 괄호 p값)과 DOI 번호이며 해당 행을 직접 확인했다
 - AI 질의 내역을 내보낸다
